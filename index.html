@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GroceryNow - Enterprise FMCG Distribution Cloud</title>
+  <meta name="description" content="GroceryNow FMCG Distribution Cloud Dashboard provides real-time logistics, supply chain monitoring, order tracking, reporting, and AWS cost management.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glows -->
+  <div class="bg-glow-blob blob-blue"></div>
+  <div class="bg-glow-blob blob-green"></div>
+
+  <!-- VIEW 1: LOGIN PAGE -->
+  <div id="login-view" class="login-container">
+    <div class="glass-panel login-card" style="position: relative;">
+      <!-- Theme toggle inside login card -->
+      <button class="action-btn" id="login-theme-toggle-btn" title="Toggle Dark/Light Mode" style="position: absolute; top: 1.5rem; right: 1.5rem;" type="button">
+        <i data-lucide="sun" id="login-theme-icon-sun" class="hidden"></i>
+        <i data-lucide="moon" id="login-theme-icon-moon"></i>
+      </button>
+      <div class="login-logo">
+        <div class="brand-icon">
+          <i data-lucide="shopping-cart"></i>
+        </div>
+        <span class="brand-text">GroceryNow</span>
+      </div>
+      
+      <h3 style="margin-bottom: 0.5rem; text-align: center;">Enterprise Portal</h3>
+      <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-bottom: 2rem;">
+        Sign in to FMCG Distribution Cloud
+      </p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-icon-wrapper">
+            <i data-lucide="user"></i>
+            <input type="text" id="username" class="form-input" placeholder="admin@grocerynow.com" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label for="password">Password</label>
+          <div class="input-icon-wrapper">
+            <i data-lucide="lock"></i>
+            <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <div id="login-error" class="badge badge-danger hidden" style="width: 100%; justify-content: center; padding: 0.5rem; margin-bottom: 1rem;">
+          Invalid credentials. Please try again.
+        </div>
+
+        <button type="submit" class="login-btn" id="login-submit-btn">
+          <span>Access Cloud Portal</span>
+          <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+        </button>
+      </form>
+
+      <div class="login-demo-info">
+        <strong>Demo Login Credentials</strong><br>
+        Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>admin123</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: APPLICATION SHELL (HIDDEN BY DEFAULT) -->
+  <div id="app-shell" class="app-container hidden">
+    
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <div class="brand-icon">
+            <i data-lucide="shopping-cart"></i>
+          </div>
+          <span class="brand-text">GroceryNow</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-collapse-toggle">
+          <i data-lucide="chevron-left" id="collapse-icon"></i>
+        </button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-item-link active" data-page="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item-link" data-page="inventory">
+            <i data-lucide="package"></i>
+            <span>Inventory Management</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item-link" data-page="warehouse">
+            <i data-lucide="warehouse"></i>
+            <span>Warehouse Monitoring</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item-link" data-page="orders">
+            <i data-lucide="truck"></i>
+            <span>Order Logistics</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item-link" data-page="reporting">
+            <i data-lucide="bar-chart-3"></i>
+            <span>Reporting Portal</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item-link" data-page="executive">
+            <i data-lucide="presentation"></i>
+            <span>Executive Insights</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-item-link" data-page="aws-calculator">
+            <i data-lucide="calculator"></i>
+            <span>AWS Cost Calculator</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar" id="avatar-label">A</div>
+          <div class="user-info">
+            <span class="user-name">Alex Miller</span>
+            <span class="user-role">FMCG Operations</span>
+          </div>
+          <button class="logout-btn" id="logout-trigger" title="Log Out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-sidebar-toggle">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="page-title-display">
+            <h2 id="current-page-header">Dashboard</h2>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-actions">
+            <!-- Search network -->
+            <div class="search-box-wrapper" style="margin-right: 0.5rem; display: none;">
+              <i data-lucide="search"></i>
+              <input type="text" placeholder="Global search..." class="search-box-input">
+            </div>
+
+            <!-- Dark mode toggle -->
+            <button class="action-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+              <i data-lucide="sun" id="theme-icon-sun" class="hidden"></i>
+              <i data-lucide="moon" id="theme-icon-moon"></i>
+            </button>
+
+            <!-- Notifications -->
+            <button class="action-btn" id="notification-bell-btn" title="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="action-badge" id="notif-badge-count">3</span>
+              
+              <!-- Notifications Dropdown -->
+              <div class="glass-panel notification-dropdown" id="notification-dropdown">
+                <div style="font-weight: 700; font-size: 0.85rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                  <span>System Notifications</span>
+                  <a href="#" id="clear-notifications" style="color: var(--primary-blue); font-size: 0.75rem; text-decoration: none;">Clear all</a>
+                </div>
+                <div class="notification-item">
+                  <div style="font-weight: 600; color: var(--color-warning);">Low Stock Alert - Warehouse East</div>
+                  <div>Fresh Organic Bananas (SKU-ORG-BAN) has dropped below 15% safety stock.</div>
+                  <div class="notification-time">2 mins ago</div>
+                </div>
+                <div class="notification-item">
+                  <div style="font-weight: 600; color: var(--primary-green);">AWS Billing Projection Check</div>
+                  <div>June AWS cost is within 5% of monthly budget target. Ready.</div>
+                  <div class="notification-time">1 hr ago</div>
+                </div>
+                <div class="notification-item">
+                  <div style="font-weight: 600; color: var(--primary-blue);">Dispatch Success</div>
+                  <div>Order #G-8812 was successfully packed and dispatched to Regional Depot 4.</div>
+                  <div class="notification-time">3 hrs ago</div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Switcher -->
+      <section class="page-content-wrapper">
+        
+        <!-- PAGE 1: DASHBOARD OVERVIEW -->
+        <div id="view-dashboard" class="page-view animate-fade">
+          <div class="metrics-row">
+            <!-- KPI 1 -->
+            <div class="glass-panel glass-card metric-kpi-card glass-panel-hover">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Enterprise Revenue</span>
+                <span class="metric-kpi-value" id="kpi-revenue">₹1,248,500</span>
+                <span class="metric-kpi-trend trend-up">
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  <span>+12.4% MoM</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-blue">
+                <i data-lucide="dollar-sign"></i>
+              </div>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="glass-panel glass-card metric-kpi-card glass-panel-hover">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Active Shipments</span>
+                <span class="metric-kpi-value" id="kpi-shipments">156</span>
+                <span class="metric-kpi-trend trend-up">
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  <span>+8.2% vs yesterday</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-green">
+                <i data-lucide="truck"></i>
+              </div>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="glass-panel glass-card metric-kpi-card glass-panel-hover">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Distribution Fill Rate</span>
+                <span class="metric-kpi-value" id="kpi-fill-rate">98.4%</span>
+                <span class="metric-kpi-trend trend-up">
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  <span>+0.3% efficiency</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-cyan">
+                <i data-lucide="percent"></i>
+              </div>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="glass-panel glass-card metric-kpi-card glass-panel-hover">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Critical Stock Alerts</span>
+                <span class="metric-kpi-value" id="kpi-alerts" style="color: var(--color-warning);">3</span>
+                <span class="metric-kpi-trend trend-down">
+                  <i data-lucide="alert-triangle" style="width: 14px; height: 14px;"></i>
+                  <span>Requires action</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-orange">
+                <i data-lucide="alert-circle"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row 1 -->
+          <div class="dashboard-grid-2x2">
+            <div class="glass-panel glass-card">
+              <div class="card-header-flex">
+                <h3 class="card-title-text"><i data-lucide="trending-up"></i> Sales & Revenue Channels</h3>
+                <span class="badge badge-info">Real-time</span>
+              </div>
+              <div class="chart-card">
+                <canvas id="salesTrendsChart"></canvas>
+              </div>
+            </div>
+            
+            <div class="glass-panel glass-card">
+              <div class="card-header-flex">
+                <h3 class="card-title-text"><i data-lucide="pie-chart"></i> Inventory Category Mix</h3>
+                <span class="badge badge-success">Sufficient</span>
+              </div>
+              <div class="chart-card">
+                <canvas id="categoryMixChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid Row 2: Regional Performance & Revenue Breakdown -->
+          <div class="dashboard-grid-3x1">
+            <div class="glass-panel glass-card">
+              <div class="card-header-flex">
+                <h3 class="card-title-text"><i data-lucide="globe"></i> Regional Fulfillment Logistics</h3>
+                <span class="badge badge-success">All Active</span>
+              </div>
+              <div class="table-responsive-container">
+                <table class="custom-data-table">
+                  <thead>
+                    <tr>
+                      <th>Region Hub</th>
+                      <th>Sales Share</th>
+                      <th>Avg. Loading Speed</th>
+                      <th>On-Time Delivery</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>US-East Logistics</strong></td>
+                      <td>42.5%</td>
+                      <td>22.4 mins</td>
+                      <td style="color: var(--primary-green); font-weight:600;">99.1%</td>
+                      <td><span class="badge badge-success">Optimal</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>US-West Logistics</strong></td>
+                      <td>28.0%</td>
+                      <td>31.8 mins</td>
+                      <td style="color: var(--primary-green); font-weight:600;">98.4%</td>
+                      <td><span class="badge badge-success">Optimal</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>US-Central Depot</strong></td>
+                      <td>19.5%</td>
+                      <td>44.2 mins</td>
+                      <td style="color: var(--color-warning); font-weight:600;">94.8%</td>
+                      <td><span class="badge badge-warning">High Load</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>US-South Hub</strong></td>
+                      <td>10.0%</td>
+                      <td>19.5 mins</td>
+                      <td style="color: var(--primary-green); font-weight:600;">97.5%</td>
+                      <td><span class="badge badge-success">Optimal</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Side Card: Quick Metrics -->
+            <div class="glass-panel glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div class="card-header-flex" style="margin-bottom: 0.5rem;">
+                <h3 class="card-title-text"><i data-lucide="activity"></i> Network Vitals</h3>
+              </div>
+              <div class="calc-breakdown-box" style="margin-top: 0; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-around;">
+                <div class="calc-breakdown-item">
+                  <span>Transit Truck Fleet</span>
+                  <span style="color: var(--primary-blue);">1,480 units</span>
+                </div>
+                <div class="calc-breakdown-item">
+                  <span>Carbon Saved (MoM)</span>
+                  <span style="color: var(--primary-green);">34.8 Metric Tons</span>
+                </div>
+                <div class="calc-breakdown-item">
+                  <span>SLA Breaches</span>
+                  <span style="color: var(--color-danger); font-weight:700;">0 today</span>
+                </div>
+                <div class="calc-breakdown-item">
+                  <span>Order Backlog</span>
+                  <span>14 orders</span>
+                </div>
+              </div>
+              <div class="total-monthly-banner" style="margin-top: 1rem; padding: 0.8rem;">
+                <span style="font-size: 0.8rem; color: var(--text-secondary);">Enterprise Cloud Health</span>
+                <div style="color: var(--primary-green); font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 0.35rem; margin-top: 0.2rem;">
+                  <i data-lucide="check-circle" style="width:16px; height:16px;"></i>
+                  <span>AWS Stack: 99.98% Up</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2: INVENTORY MANAGEMENT -->
+        <div id="view-inventory" class="page-view animate-fade hidden">
+          <div class="glass-panel glass-card">
+            <div class="card-header-flex">
+              <h3 class="card-title-text"><i data-lucide="package-search"></i> Central FMCG Stock Registry</h3>
+              <button class="btn-primary" id="add-inventory-item-btn">
+                <i data-lucide="plus"></i>
+                <span>Add Product</span>
+              </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+              <div class="search-box-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="inventory-search" placeholder="Search by product name or SKU..." class="search-box-input">
+              </div>
+              
+              <select class="select-control" id="inventory-category-filter">
+                <option value="ALL">All Categories</option>
+                <option value="Produce">Produce / Fresh</option>
+                <option value="Dairy">Dairy & Cheese</option>
+                <option value="Packaged">Packaged Goods</option>
+                <option value="Frozen">Frozen Foods</option>
+              </select>
+
+              <select class="select-control" id="inventory-stock-filter">
+                <option value="ALL">All Stock Levels</option>
+                <option value="LOW">Low Stock Alerts (&lt; 20%)</option>
+                <option value="OUT">Out of Stock</option>
+                <option value="GOOD">Healthy Levels</option>
+              </select>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive-container">
+              <table class="custom-data-table" id="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Product Details</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Warehouse Hub</th>
+                    <th>Stock Units</th>
+                    <th>Unit Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body">
+                  <!-- JS Dynamic Content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 3: WAREHOUSE MANAGEMENT -->
+        <div id="view-warehouse" class="page-view animate-fade hidden">
+          <div class="warehouse-grid" id="warehouse-cards-container">
+            <!-- Dynamic Warehouse Cards (East, West, Central, South) -->
+          </div>
+
+          <div class="dashboard-grid-2x2">
+            <!-- Cold Chain Telemetry -->
+            <div class="glass-panel glass-card">
+              <div class="card-header-flex">
+                <h3 class="card-title-text"><i data-lucide="thermometer-snowflake"></i> IoT Cold Chain Tracking</h3>
+                <span class="badge badge-success">Calibrated</span>
+              </div>
+              <div class="table-responsive-container">
+                <table class="custom-data-table">
+                  <thead>
+                    <tr>
+                      <th>Sensor ID</th>
+                      <th>Zone / Area</th>
+                      <th>Target Temp</th>
+                      <th>Actual Temp</th>
+                      <th>Humidity</th>
+                      <th>Risk Level</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>SNSR-CC-091</code></td>
+                      <td>East Hub - Ice Box A</td>
+                      <td>-18°C</td>
+                      <td style="color: var(--primary-green); font-weight: 600;">-17.5°C</td>
+                      <td>48%</td>
+                      <td><span class="badge badge-success">Safe</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>SNSR-CC-092</code></td>
+                      <td>East Hub - Produce Chill</td>
+                      <td>4°C</td>
+                      <td style="color: var(--primary-green); font-weight: 600;">4.1°C</td>
+                      <td>85%</td>
+                      <td><span class="badge badge-success">Safe</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>SNSR-CC-112</code></td>
+                      <td>West Hub - Dairy Freezer</td>
+                      <td>2°C</td>
+                      <td style="color: var(--color-warning); font-weight: 600;">3.8°C</td>
+                      <td>82%</td>
+                      <td><span class="badge badge-warning">Monitor</span></td>
+                    </tr>
+                    <tr>
+                      <td><code>SNSR-CC-044</code></td>
+                      <td>Central Hub - Meat Locker</td>
+                      <td>-20°C</td>
+                      <td style="color: var(--primary-green); font-weight: 600;">-20.2°C</td>
+                      <td>55%</td>
+                      <td><span class="badge badge-success">Safe</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Logistics and Gate Dispatch Dashboard -->
+            <div class="glass-panel glass-card" style="display: flex; flex-direction: column;">
+              <div class="card-header-flex">
+                <h3 class="card-title-text"><i data-lucide="navigation"></i> Gate Dispatch Queue</h3>
+                <span class="badge badge-info" id="gate-active-trucks">8 Trucks active</span>
+              </div>
+              <div class="table-responsive-container" style="flex-grow: 1;">
+                <table class="custom-data-table">
+                  <thead>
+                    <tr>
+                      <th>Gate</th>
+                      <th>Truck ID</th>
+                      <th>Destination</th>
+                      <th>Load Type</th>
+                      <th>Departure</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Gate 3</strong></td>
+                      <td><code>TRK-8822</code></td>
+                      <td>Boston Distribution</td>
+                      <td>Produce / Dairy</td>
+                      <td><span class="badge badge-success">Dispatched</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Gate 1</strong></td>
+                      <td><code>TRK-4911</code></td>
+                      <td>New York Center</td>
+                      <td>Packaged Goods</td>
+                      <td><span class="badge badge-info">Loading</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Gate 5</strong></td>
+                      <td><code>TRK-0921</code></td>
+                      <td>Philadelphia Outlet</td>
+                      <td>Frozen Foods</td>
+                      <td><span class="badge badge-warning">Awaiting Load</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 4: ORDER MANAGEMENT -->
+        <div id="view-orders" class="page-view animate-fade hidden">
+          <div class="glass-panel glass-card">
+            <div class="card-header-flex">
+              <h3 class="card-title-text"><i data-lucide="clipboard-list"></i> Order Dispatch & Fulfillment</h3>
+              <span class="badge badge-info" id="active-orders-count">10 Orders Loaded</span>
+            </div>
+
+            <!-- Status Buttons Filter -->
+            <div class="filter-bar">
+              <div class="search-box-wrapper" style="max-width: 250px;">
+                <i data-lucide="search"></i>
+                <input type="text" id="order-search-input" placeholder="Search orders..." class="search-box-input">
+              </div>
+
+              <div style="display: flex; gap: 0.5rem;" id="order-status-tabs">
+                <button class="btn-secondary active" data-status="ALL">All</button>
+                <button class="btn-secondary" data-status="Pending">Pending</button>
+                <button class="btn-secondary" data-status="Packing">Packing</button>
+                <button class="btn-secondary" data-status="Shipped">Shipped</button>
+                <button class="btn-secondary" data-status="Delivered">Delivered</button>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive-container">
+              <table class="custom-data-table" id="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer Account</th>
+                    <th>Order Date</th>
+                    <th>Items Count</th>
+                    <th>Total Value</th>
+                    <th>Target Destination</th>
+                    <th>Fulfillment Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                  <!-- Dynamic content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 5: REPORTING PORTAL -->
+        <div id="view-reporting" class="page-view animate-fade hidden">
+          <div class="glass-panel glass-card" style="margin-bottom: 2rem;">
+            <div class="card-header-flex">
+              <h3 class="card-title-text"><i data-lucide="files"></i> Enterprise Report Generator</h3>
+            </div>
+
+            <div class="filter-bar" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; width: 100%;">
+              <div>
+                <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.35rem; font-weight: 600;">REPORT TYPE</label>
+                <select class="select-control" style="width: 100%;" id="report-type-select">
+                  <option value="sales">Channel Revenue Analytics</option>
+                  <option value="inventory">Warehouse Inventory Turnover</option>
+                  <option value="logistics">Carrier SLA & Fulfillment Report</option>
+                </select>
+              </div>
+              
+              <div>
+                <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.35rem; font-weight: 600;">TIMEFRAME</label>
+                <select class="select-control" style="width: 100%;" id="report-timeframe-select">
+                  <option value="7d">Last 7 Days</option>
+                  <option value="30d">Last 30 Days</option>
+                  <option value="90d">Last Quarter (Q1/Q2)</option>
+                  <option value="365d">Year to Date</option>
+                </select>
+              </div>
+
+              <div>
+                <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.35rem; font-weight: 600;">DISTRIBUTION REGION</label>
+                <select class="select-control" style="width: 100%;" id="report-region-select">
+                  <option value="all">All Hubs</option>
+                  <option value="east">US-East Only</option>
+                  <option value="west">US-West Only</option>
+                  <option value="central">US-Central Only</option>
+                  <option value="south">US-South Only</option>
+                </select>
+              </div>
+
+              <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
+                <button class="btn-primary" id="generate-report-btn" style="flex-grow: 1; justify-content: center; height: 38px;">
+                  <i data-lucide="play-circle"></i>
+                  <span>Compile Data</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Compile progress bar -->
+            <div id="report-compile-progress" class="report-progress-wrapper hidden">
+              <div class="report-spinner"></div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);" id="progress-text">Querying AWS Redshift Cluster database...</p>
+              <div class="progress-track" style="max-width: 300px; margin: 0.75rem auto 0;">
+                <div class="progress-fill bg-blue" id="report-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compiled Report Charts & Download Controls -->
+          <div id="compiled-report-view" class="dashboard-grid-3x1 hidden">
+            <div class="glass-panel glass-card">
+              <div class="card-header-flex">
+                <h3 class="card-title-text" id="report-title-display"><i data-lucide="bar-chart-2"></i> Compiled Chart</h3>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn-secondary" id="export-csv-btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                    <i data-lucide="download"></i> <span>Export CSV</span>
+                  </button>
+                  <button class="btn-secondary" id="export-pdf-btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                    <i data-lucide="file-text"></i> <span>Export PDF</span>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="chart-card" style="height: 380px;">
+                <canvas id="reportingPortalChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Report Insights Details -->
+            <div class="glass-panel glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h4 style="margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">Report Insights Summary</h4>
+                
+                <div class="calc-breakdown-box" style="margin-top: 0;">
+                  <div class="calc-breakdown-item">
+                    <span>Generated Timestamp</span>
+                    <span id="report-timestamp">--</span>
+                  </div>
+                  <div class="calc-breakdown-item">
+                    <span>Total Rows Audited</span>
+                    <span id="report-rows-count" style="color: var(--primary-blue);">--</span>
+                  </div>
+                  <div class="calc-breakdown-item">
+                    <span>Identified Variance</span>
+                    <span id="report-variance" style="color: var(--primary-green); font-weight:700;">--</span>
+                  </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); background: rgba(0, 0, 0, 0.1); padding: 0.75rem; border-radius: var(--border-radius-sm); border: 1px solid var(--glass-border);" id="report-insight-para">
+                  <!-- AI dynamic summary paragraph goes here -->
+                </div>
+              </div>
+
+              <div style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 1rem;">
+                <i data-lucide="shield-check" style="width:12px; height:12px; vertical-align: middle;"></i> Signed securely by GroceryNow Audit Cloud.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 6: EXECUTIVE INSIGHTS -->
+        <div id="view-executive" class="page-view animate-fade hidden">
+          <!-- Strategic KPI rows -->
+          <div class="metrics-row">
+            <div class="glass-panel glass-card metric-kpi-card">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Enterprise EBITDA Margin</span>
+                <span class="metric-kpi-value">28.4%</span>
+                <span class="metric-kpi-trend trend-up">
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  <span>+1.5% Target margin</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-blue">
+                <i data-lucide="presentation"></i>
+              </div>
+            </div>
+
+            <div class="glass-panel glass-card metric-kpi-card">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Customer Acquisition Cost</span>
+                <span class="metric-kpi-value">₹42.80</span>
+                <span class="metric-kpi-trend trend-down">
+                  <i data-lucide="arrow-down-left" style="width: 14px; height: 14px;"></i>
+                  <span>-8.4% cost savings</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-green">
+                <i data-lucide="user-plus"></i>
+              </div>
+            </div>
+
+            <div class="glass-panel glass-card metric-kpi-card">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Carrier SLA Compliance</span>
+                <span class="metric-kpi-value">98.2%</span>
+                <span class="metric-kpi-trend trend-up">
+                  <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  <span>Exceeds SLA minimum</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-cyan">
+                <i data-lucide="award"></i>
+              </div>
+            </div>
+
+            <div class="glass-panel glass-card metric-kpi-card">
+              <div class="metric-kpi-info">
+                <span class="metric-kpi-label">Carbon Offset Ratio</span>
+                <span class="metric-kpi-value">84.5%</span>
+                <span class="metric-kpi-trend trend-up">
+                  <i data-lucide="leaf" style="width: 14px; height: 14px;"></i>
+                  <span>+12% Green initiative</span>
+                </span>
+              </div>
+              <div class="metric-kpi-icon icon-orange">
+                <i data-lucide="leaf"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts and AI Insights -->
+          <div class="dashboard-grid-3x1">
+            <div class="glass-panel glass-card">
+              <div class="card-header-flex">
+                <h3 class="card-title-text"><i data-lucide="bar-chart-4"></i> Revenue Forecast & Predictive Pipeline</h3>
+                <span class="badge badge-info">Dotted Forecast Model</span>
+              </div>
+              <div class="chart-card" style="height: 350px;">
+                <canvas id="executiveForecastChart"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-panel glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 class="card-title-text" style="margin-bottom: 1.25rem;"><i data-lucide="sparkles"></i> AI Logistic Dispatch Advisory</h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  <div style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid var(--color-warning); padding: 0.75rem; border-radius: var(--border-radius-sm);">
+                    <div style="font-weight: 700; font-size: 0.8rem; color: var(--color-warning); margin-bottom: 0.2rem;">WEATHER ALERT: CENTRAL DEPOT</div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.3;">
+                      A severe thunderstorm is moving towards US-Central Depot. Advise dispatching dairy shipments 2 hours early to avoid route blocks.
+                    </p>
+                  </div>
+
+                  <div style="background: rgba(16, 185, 129, 0.08); border-left: 3px solid var(--color-success); padding: 0.75rem; border-radius: var(--border-radius-sm);">
+                    <div style="font-weight: 700; font-size: 0.8rem; color: var(--color-success); margin-bottom: 0.2rem;">STOCK OPTIMIZATION: FRUIT & VEG</div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.3;">
+                      East Coast demand data predicts a 15% surge in citrus purchases next weekend. Suggest stock reallocation from southern depots to prevent sell-out.
+                    </p>
+                  </div>
+                  
+                  <div style="background: rgba(37, 99, 235, 0.08); border-left: 3px solid var(--primary-blue); padding: 0.75rem; border-radius: var(--border-radius-sm);">
+                    <div style="font-weight: 700; font-size: 0.8rem; color: var(--primary-blue); margin-bottom: 0.2rem;">AWS CAPACITY RECOMMENDATION</div>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.3;">
+                      EC2 CPU utilization averages &lt; 35% on weekends. Schedule auto-scaling downscale from Friday 18:00 to Monday 06:00 to save up to ₹1,400 monthly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="padding-top: 1rem; border-top: 1px solid var(--glass-border); font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between;">
+                <span>Last compiled today</span>
+                <span>Version 2.4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 7: AWS COST CALCULATOR -->
+        <div id="view-aws-calculator" class="page-view animate-fade hidden">
+          <div class="calculator-split">
+            <!-- Left Side: Interactive Slider Sliders -->
+            <div class="glass-panel calculator-sliders-card">
+              <div class="card-header-flex">
+                <h3 class="card-title-text"><i data-lucide="settings"></i> System Infrastructure Parameters</h3>
+                <span class="badge badge-info">Dynamically Scaled</span>
+              </div>
+
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                Adjust sliders to model the AWS hosting requirements for GroceryNow FMCG Cloud. Calculations scale infrastructure resources dynamically based on order load.
+              </p>
+
+              <!-- Param 1: Orders / Active Users -->
+              <div class="calc-row">
+                <div class="calc-label-val">
+                  <span>Daily Order Volume / Load</span>
+                  <span class="calc-val-bold" id="slider-orders-val">50,000 / day</span>
+                </div>
+                <input type="range" id="slider-orders" min="10000" max="1000000" step="10000" value="150000" class="slider-input">
+                <div style="display:flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">
+                  <span>10,000 (Small)</span>
+                  <span>500,000 (Mid)</span>
+                  <span>1,000,000 (Enterprise Peak)</span>
+                </div>
+              </div>
+
+              <!-- Param 2: Storage Size -->
+              <div class="calc-row">
+                <div class="calc-label-val">
+                  <span>FMCG Product Ledger Storage</span>
+                  <span class="calc-val-bold" id="slider-storage-val">25 TB</span>
+                </div>
+                <input type="range" id="slider-storage" min="1" max="500" step="1" value="45" class="slider-input">
+                <div style="display:flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">
+                  <span>1 TB</span>
+                  <span>250 TB</span>
+                  <span>500 TB (Big Data Lake)</span>
+                </div>
+              </div>
+
+              <!-- HA Toggle -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+                <div class="toggle-switch-wrapper">
+                  <div style="display: flex; flex-direction: column;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">High Availability (HA)</span>
+                    <span class="switch-label-sub">Multi-AZ DB deployments</span>
+                  </div>
+                  <label class="switch-control">
+                    <input type="checkbox" id="toggle-ha" checked>
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-switch-wrapper">
+                  <div style="display: flex; flex-direction: column;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">Data Transfer Out</span>
+                    <span class="switch-label-sub">High regional transit data</span>
+                  </div>
+                  <label class="switch-control">
+                    <input type="checkbox" id="toggle-network" checked>
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Support Tier Select -->
+              <div style="margin-top: 1.5rem;">
+                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem;">AWS ENTERPRISE SUPPORT LEVEL</label>
+                <select class="select-control" style="width:100%;" id="aws-support-tier">
+                  <option value="developer">Developer Support (Free/Basic)</option>
+                  <option value="business">Business Support (10% of workload or ₹100/mo min)</option>
+                  <option value="enterprise" selected>Enterprise Support (24/7 dedicated Technical Account Manager - TAM)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Right Side: Real-time cost updates & Chart breakdown -->
+            <div class="glass-panel glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="card-header-flex" style="margin-bottom: 0.5rem;">
+                  <h3 class="card-title-text"><i data-lucide="credit-card"></i> Cost Breakdown & Projections</h3>
+                </div>
+
+                <div class="total-monthly-banner">
+                  <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">ESTIMATED AWS MONTHLY COST</span>
+                  <h3 id="aws-total-monthly">₹4,850 / mo</h3>
+                  <span style="font-size: 0.7rem; color: var(--text-muted);">Estimated on current inputs & pricing formulas</span>
+                </div>
+
+                <!-- Chart container -->
+                <div style="height: 180px; position: relative; margin: 1.25rem 0;">
+                  <canvas id="awsCostBreakdownChart"></canvas>
+                </div>
+
+                <!-- Breakdown detail list -->
+                <div class="calc-breakdown-box">
+                  <div class="calc-breakdown-item">
+                    <span>Compute (EC2 / ECS containers)</span>
+                    <span id="breakdown-compute">₹1,450.00</span>
+                  </div>
+                  <div class="calc-breakdown-item">
+                    <span>Database (RDS Multi-AZ PostgreSQL)</span>
+                    <span id="breakdown-db">₹1,280.00</span>
+                  </div>
+                  <div class="calc-breakdown-item">
+                    <span>Storage (S3 Data Lake + EBS blocks)</span>
+                    <span id="breakdown-storage">₹450.00</span>
+                  </div>
+                  <div class="calc-breakdown-item">
+                    <span>Bandwidth (CloudFront + Inter-AZ out)</span>
+                    <span id="breakdown-network">₹670.00</span>
+                  </div>
+                  <div class="calc-breakdown-item">
+                    <span>Support (TAM support program)</span>
+                    <span id="breakdown-support">₹1,000.00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recommendation Card -->
+              <div class="aws-architecture-recommendations" id="aws-arch-recs">
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-green); display: flex; align-items: center; gap: 0.25rem;">
+                  <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+                  <span>AWS Reference Architecture Spec</span>
+                </div>
+                <ul class="aws-rec-list" id="aws-rec-list-container">
+                  <!-- Dynamically populated suggestions -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD PRODUCT FORM -->
+  <div class="modal-backdrop" id="add-product-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h4 class="modal-title">Register New FMCG Product</h4>
+        <button class="modal-close-btn" id="modal-close-trigger">&times;</button>
+      </div>
+      <form id="add-product-form">
+        <div class="modal-body">
+          <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="prod-name">Product Name</label>
+              <input type="text" id="prod-name" class="form-input" style="padding-left:1rem;" placeholder="e.g. Organic Almond Milk" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="prod-sku">SKU Code</label>
+              <input type="text" id="prod-sku" class="form-input" style="padding-left:1rem;" placeholder="SKU-DAI-ALM" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="prod-category">Category</label>
+              <select class="select-control" style="width:100%;" id="prod-category" required>
+                <option value="Produce">Produce / Fresh</option>
+                <option value="Dairy">Dairy & Cheese</option>
+                <option value="Packaged" selected>Packaged Goods</option>
+                <option value="Frozen">Frozen Foods</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="prod-warehouse">Storage Hub Destination</label>
+              <select class="select-control" style="width:100%;" id="prod-warehouse" required>
+                <option value="US-East Hub">US-East Hub</option>
+                <option value="US-West Hub">US-West Hub</option>
+                <option value="US-Central Hub">US-Central Hub</option>
+                <option value="US-South Hub">US-South Hub</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="prod-stock">Initial Stock Units</label>
+              <input type="number" id="prod-stock" min="0" class="form-input" style="padding-left:1rem;" value="5000" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="prod-price">Unit Price (₹)</label>
+              <input type="number" id="prod-price" min="0.01" step="0.01" class="form-input" style="padding-left:1rem;" value="3.99" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modal-cancel-trigger">Cancel</button>
+          <button type="submit" class="btn-primary">Register Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDING PANEL: ORDER DETAILS -->
+  <div class="details-sliding-panel" id="order-details-drawer">
+    <button class="panel-close-btn" id="drawer-close-trigger">
+      <i data-lucide="x"></i> Close Details
+    </button>
+    
+    <div style="border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.4rem;" id="drawer-order-id">#G-8812</h3>
+      <span class="badge" id="drawer-order-status" style="margin-top: 0.5rem;">Pending</span>
+    </div>
+
+    <!-- Scrollable content -->
+    <div style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem;">
+      
+      <!-- Customer Info -->
+      <div>
+        <h4 style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Customer Info</h4>
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: var(--border-radius-sm);">
+          <div style="font-weight: 700;" id="drawer-customer-name">Whole Foods Market NY</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;" id="drawer-customer-dest">72 Logistics Ave, Secaucus, NJ 07094</div>
+        </div>
+      </div>
+
+      <!-- Items Table -->
+      <div>
+        <h4 style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Manifest Details</h4>
+        <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); border-radius: var(--border-radius-sm); overflow: hidden;">
+          <table class="custom-data-table" style="font-size: 0.8rem;">
+            <thead>
+              <tr>
+                <th style="padding: 0.5rem 0.75rem;">Item Description</th>
+                <th style="padding: 0.5rem 0.75rem; text-align: right;">Qty</th>
+                <th style="padding: 0.5rem 0.75rem; text-align: right;">Price</th>
+              </tr>
+            </thead>
+            <tbody id="drawer-items-tbody">
+              <!-- JS dynamic rows -->
+            </tbody>
+          </table>
+          <div style="padding: 0.75rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; font-weight: 700; background: rgba(255, 255, 255, 0.01);">
+            <span>Order Value</span>
+            <span id="drawer-order-total" style="color: var(--primary-blue);">₹4,850.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Timeline Tracker -->
+      <div>
+        <h4 style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Shipment Milestones</h4>
+        
+        <div class="order-timeline-vertical" id="order-timeline-steps">
+          <!-- Dynamically generated timeline stages -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Bar to update statuses -->
+    <div style="padding-top: 1.5rem; border-top: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 0.75rem;">
+      <button class="btn-primary" id="btn-advance-status" style="justify-content: center; width: 100%;">
+        <i data-lucide="chevron-right"></i> <span>Advance Status</span>
+      </button>
+      <button class="btn-secondary" id="btn-cancel-order" style="justify-content: center; width: 100%; color: var(--color-danger); border-color: rgba(239, 68, 68, 0.25);">
+        <i data-lucide="trash-2"></i> <span>Cancel Order</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Lucide icons and ChartJS from CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # 1. MySQL Database Service
+  db:
+    image: mysql:8.0
+    container_name: grocerynow_mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: grocerynow
+      MYSQL_ROOT_PASSWORD: password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Automatically initialize database schema & seeding on container launch
+      - ./database_schema.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # 2. Flask REST Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: grocerynow_flask_backend
+    restart: always
+    environment:
+      - DB_USER=root
+      - DB_PASSWORD=password
+      - DB_HOST=db
+      - DB_NAME=grocerynow
+      - USE_SQLITE=false
+      - SECRET_KEY=grocerynow-docker-app-secret-77221
+      - JWT_SECRET=grocerynow-docker-jwt-secret-88992
+    ports:
+      - "5001:5001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
